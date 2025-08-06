@@ -1,110 +1,156 @@
 import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { StyleSheet, View, ScrollView } from 'react-native';
+import { FontAwesome5, MaterialIcons, Ionicons, Entypo } from '@expo/vector-icons';
 
-import { Collapsible } from '@/components/Collapsible';
-import { ExternalLink } from '@/components/ExternalLink';
 import ParallaxScrollView from '@/components/ParallaxScrollView';
 import { ThemedText } from '@/components/ThemedText';
 import { ThemedView } from '@/components/ThemedView';
-import { IconSymbol } from '@/components/ui/IconSymbol';
 
-export default function TabTwoScreen() {
+export default function ServicesScreen() {
   return (
     <ParallaxScrollView
-      headerBackgroundColor={{ light: '#D0D0D0', dark: '#353636' }}
+      headerBackgroundColor={{ light: '#E0F2FE', dark: '#1E3A8A' }}
       headerImage={
-        <IconSymbol
-          size={310}
-          color="#808080"
-          name="chevron.left.forwardslash.chevron.right"
+        <Image
+          source={require('@/assets/images/medbridge-header.png')}
           style={styles.headerImage}
         />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Explore</ThemedText>
-      </ThemedView>
-      <ThemedText>This app includes example code to help you get started.</ThemedText>
-      <Collapsible title="File-based routing">
-        <ThemedText>
-          This app has two screens:{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/explore.tsx</ThemedText>
-        </ThemedText>
-        <ThemedText>
-          The layout file in <ThemedText type="defaultSemiBold">app/(tabs)/_layout.tsx</ThemedText>{' '}
-          sets up the tab navigator.
-        </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/router/introduction">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Android, iOS, and web support">
-        <ThemedText>
-          You can open this project on Android, iOS, and the web. To open the web version, press{' '}
-          <ThemedText type="defaultSemiBold">w</ThemedText> in the terminal running this project.
-        </ThemedText>
-      </Collapsible>
-      <Collapsible title="Images">
-        <ThemedText>
-          For static images, you can use the <ThemedText type="defaultSemiBold">@2x</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">@3x</ThemedText> suffixes to provide files for
-          different screen densities
-        </ThemedText>
-        <Image source={require('@/assets/images/react-logo.png')} style={{ alignSelf: 'center' }} />
-        <ExternalLink href="https://reactnative.dev/docs/images">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Custom fonts">
-        <ThemedText>
-          Open <ThemedText type="defaultSemiBold">app/_layout.tsx</ThemedText> to see how to load{' '}
-          <ThemedText style={{ fontFamily: 'SpaceMono' }}>
-            custom fonts such as this one.
+      }
+    >
+      <ScrollView contentContainerStyle={styles.container}>
+        <ThemedView>
+          <ThemedText type="title" style={styles.title}>Explore Our Services</ThemedText>
+          <ThemedText style={styles.subtitle}>
+            Quality healthcare from your phone — fast, safe, and reliable.
           </ThemedText>
-        </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/versions/latest/sdk/font">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Light and dark mode components">
-        <ThemedText>
-          This template has light and dark mode support. The{' '}
-          <ThemedText type="defaultSemiBold">useColorScheme()</ThemedText> hook lets you inspect
-          what the user&apos;s current color scheme is, and so you can adjust UI colors accordingly.
-        </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/develop/user-interface/color-themes/">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Animations">
-        <ThemedText>
-          This template includes an example of an animated component. The{' '}
-          <ThemedText type="defaultSemiBold">components/HelloWave.tsx</ThemedText> component uses
-          the powerful <ThemedText type="defaultSemiBold">react-native-reanimated</ThemedText>{' '}
-          library to create a waving hand animation.
-        </ThemedText>
-        {Platform.select({
-          ios: (
-            <ThemedText>
-              The <ThemedText type="defaultSemiBold">components/ParallaxScrollView.tsx</ThemedText>{' '}
-              component provides a parallax effect for the header image.
-            </ThemedText>
-          ),
-        })}
-      </Collapsible>
+        </ThemedView>
+
+        <View style={styles.grid}>
+          {services.map((service, index) => (
+            <View key={index} style={styles.card}>
+              <View style={styles.icon}>{service.icon}</View>
+              <ThemedText type="defaultSemiBold" style={styles.cardTitle}>{service.title}</ThemedText>
+              <ThemedText style={styles.cardDesc}>{service.description}</ThemedText>
+            </View>
+          ))}
+        </View>
+
+        <View style={styles.ctaSection}>
+          <ThemedText type="title" style={styles.ctaText}>Need More?</ThemedText>
+          <ThemedText style={styles.ctaSubtext}>
+            Visit <ThemedText type="link">medbridgeafrik.com/services</ThemedText> for the latest updates.
+          </ThemedText>
+        </View>
+      </ScrollView>
     </ParallaxScrollView>
   );
 }
 
-const styles = StyleSheet.create({
-  headerImage: {
-    color: '#808080',
-    bottom: -90,
-    left: -35,
-    position: 'absolute',
+const services = [
+  {
+    title: 'Primary Care',
+    description: 'General consultations, diagnosis, and treatment by licensed doctors.',
+    icon: <FontAwesome5 name="user-md" size={28} color="#1E3A8A" />,
   },
-  titleContainer: {
+  {
+    title: 'Telemedicine',
+    description: 'Virtual consultations via video—secure and convenient.',
+    icon: <Entypo name="video" size={28} color="#1E3A8A" />,
+  },
+  {
+    title: 'Lab Testing',
+    description: 'Request lab tests and get results online via partner labs.',
+    icon: <MaterialIcons name="science" size={28} color="#1E3A8A" />,
+  },
+  {
+    title: 'Specialist Referrals',
+    description: 'Get referred to specialists or hospitals seamlessly.',
+    icon: <Ionicons name="people-circle" size={28} color="#1E3A8A" />,
+  },
+  {
+    title: 'E-Prescriptions',
+    description: 'Receive prescriptions online and get meds delivered.',
+    icon: <FontAwesome5 name="prescription-bottle" size={28} color="#1E3A8A" />,
+  },
+  {
+    title: 'Mental Health',
+    description: 'Talk to licensed therapists and counselors privately.',
+    icon: <Ionicons name="heart-circle" size={28} color="#1E3A8A" />,
+  },
+  {
+    title: 'Mobile Callouts',
+    description: 'Get care at home or office in supported cities.',
+    icon: <FontAwesome5 name="truck-medical" size={28} color="#1E3A8A" />,
+  },
+];
+
+const styles = StyleSheet.create({
+  container: {
+    padding: 16,
+    backgroundColor: '#F8FAFC',
+  },
+  headerImage: {
+    width: '100%',
+    height: 250,
+    resizeMode: 'cover',
+  },
+  title: {
+    fontSize: 22,
+    color: '#1E3A8A',
+    textAlign: 'center',
+    marginBottom: 4,
+  },
+  subtitle: {
+    fontSize: 14,
+    textAlign: 'center',
+    color: '#64748B',
+    marginBottom: 20,
+  },
+  grid: {
     flexDirection: 'row',
-    gap: 8,
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    gap: 12,
+  },
+  card: {
+    width: '48%',
+    backgroundColor: '#F0F9FF',
+    padding: 14,
+    borderRadius: 12,
+    marginBottom: 12,
+    elevation: 2,
+  },
+  icon: {
+    backgroundColor: '#DBEAFE',
+    padding: 10,
+    borderRadius: 50,
+    alignSelf: 'flex-start',
+    marginBottom: 8,
+  },
+  cardTitle: {
+    fontSize: 16,
+    color: '#1D4ED8',
+    marginBottom: 4,
+  },
+  cardDesc: {
+    fontSize: 13,
+    color: '#475569',
+  },
+  ctaSection: {
+    marginTop: 28,
+    alignItems: 'center',
+    backgroundColor: '#EFF6FF',
+    padding: 18,
+    borderRadius: 12,
+  },
+  ctaText: {
+    fontSize: 18,
+    color: '#1E3A8A',
+  },
+  ctaSubtext: {
+    fontSize: 14,
+    textAlign: 'center',
+    color: '#64748B',
+    marginTop: 4,
   },
 });
